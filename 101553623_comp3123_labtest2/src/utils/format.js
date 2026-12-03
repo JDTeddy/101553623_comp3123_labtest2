@@ -31,3 +31,16 @@ export const windDirection = (deg) => {
 
 export const capitalize = (text) =>
   text.replace(/\b\w/g, (c) => c.toUpperCase());
+
+
+export const themeFor = (weather) => {
+  if (!weather) return 'theme-clouds';
+  const main = weather.weather[0].main.toLowerCase();
+  const night = weather.weather[0].icon.endsWith('n');
+  if (main === 'clear') return night ? 'theme-clear-night' : 'theme-clear-day';
+  if (main === 'clouds') return night ? 'theme-clouds-night' : 'theme-clouds';
+  if (main === 'rain' || main === 'drizzle') return 'theme-rain';
+  if (main === 'thunderstorm') return 'theme-storm';
+  if (main === 'snow') return 'theme-snow';
+  return 'theme-mist';
+};
