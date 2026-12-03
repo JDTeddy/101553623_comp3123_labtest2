@@ -33,3 +33,7 @@ export const getWeather$ = (city) => {
     catchError((err) => of({ current: null, error: toErrorMessage(err, city) }))
   );
 };
+
+
+export const iconUrl = (icon, size = '2x') =>
+  `https://openweathermap.org/img/wn/${icon}@${size}.png`;

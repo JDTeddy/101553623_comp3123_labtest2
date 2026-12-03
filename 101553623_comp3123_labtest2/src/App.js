@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
+import WeatherCard from './components/WeatherCard';
+import WeatherDetails from './components/WeatherDetails';
 import { getWeather$ } from './services/weatherService';
 
 function App() {
@@ -44,9 +46,12 @@ function App() {
       {error && <p className="notice error">{error}</p>}
 
       {weather && (
-        <p>
-          {weather.name}: {Math.round(weather.main.temp - 273.15)}°C, {weather.weather[0].description}
-        </p>
+        <main className={`panel ${loading ? 'is-loading' : ''}`}>
+          <WeatherCard weather={weather} unit="C" />
+          <section className="panel-right">
+          <WeatherDetails weather={weather} unit="C" />
+          </section>
+        </main>
       )}
 
       {!weather && loading && <p className="notice">Loading weather…</p>}
