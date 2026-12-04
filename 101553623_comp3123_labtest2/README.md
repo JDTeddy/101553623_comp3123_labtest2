@@ -33,6 +33,28 @@ Weather icons come from `https://openweathermap.org/img/wn/{icon}@2x.png`.
 4. Start the app:
    `npm start`
 
+##  Screenshots
+
+Home page
+
+![Home](screenshots/toronto.png)
+
+Searching a city
+
+![Search](screenshots/search.png)
+
+Fahrenheit
+
+![Fahrenheit](screenshots/fahrenheit.png)
+
+City not found
+
+![Error](screenshots/error.png)
+
+Postman API response
+
+![Postman](screenshots/postman.png)
+
 ## React features used
 
 - **useState** – stores the city, weather data, loading and errors
